@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1E1E1E"
+    tools:context=".MainActivity">
+
+    <!-- Display Area -->
+    <LinearLayout
+        android:id="@+id/display_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#2D2D2D"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="bottom"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/button_container"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.35">
+
+        <!-- Previous calculation (history) -->
+        <TextView
+            android:id="@+id/calculation_history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textSize="18sp"
+            android:textColor="#888888"
+            android:text=""
+            android:layout_marginBottom="8dp"
+            android:maxLines="2"
+            android:ellipsize="end"/>
+
+        <!-- Main display -->
+        <TextView
+            android:id="@+id/display"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textSize="48sp"
+            android:textColor="#FFFFFF"
+            android:text="@string/_0"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="24sp"
+            android:autoSizeMaxTextSize="48sp"
+            android:fontFamily="sans-serif-light"
+            tools:ignore="UnusedAttribute" />
+    </LinearLayout>
+
+    <!-- Button Container -->
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#1E1E1E"
+        android:orientation="vertical"
+        android:padding="12dp"
+        app:layout_constraintTop_toBottomOf="@id/display_container"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Row 1: Clear, +/-, %, ÷ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_clear"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/ac"
+                android:textSize="20sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_function"
+                android:fontFamily="sans-serif-medium"
+                tools:ignore="ButtonStyle,NestedWeights" />
+
+            <Button
+                android:id="@+id/btn_plus_minus"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/plusminus"
+                android:textSize="20sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_function"
+                android:fontFamily="sans-serif-medium"
+                tools:ignore="ButtonStyle" />
+
+            <Button
+                android:id="@+id/btn_percent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/percent"
+                android:textSize="20sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_function"
+                android:fontFamily="sans-serif-medium"
+                tools:ignore="ButtonStyle" />
+
+            <Button
+                android:id="@+id/btn_divide"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/divide"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_operator"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+        </LinearLayout>
+
+        <!-- Row 2: 7, 8, 9, × -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_7"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle,NestedWeights" />
+
+            <Button
+                android:id="@+id/btn_8"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_8"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+
+            <Button
+                android:id="@+id/btn_9"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_9"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+
+            <Button
+                android:id="@+id/btn_multiply"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/times"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_operator"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+        </LinearLayout>
+
+        <!-- Row 3: 4, 5, 6, - -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_4"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle,NestedWeights" />
+
+            <Button
+                android:id="@+id/btn_5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_5"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+
+            <Button
+                android:id="@+id/btn_6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_6"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+
+            <Button
+                android:id="@+id/btn_subtract"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/minus"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_operator"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+        </LinearLayout>
+
+        <!-- Row 4: 1, 2, 3, + -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_1"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle,NestedWeights" />
+
+            <Button
+                android:id="@+id/btn_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_2"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+            <Button
+                android:id="@+id/btn_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_3"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+            <Button
+                android:id="@+id/btn_add"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/plus"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_operator"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+        </LinearLayout>
+
+        <!-- Row 5: 0, ., = -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:layout_marginEnd="4dp"
+                android:text="@string/_0"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle,NestedWeights" />
+
+            <Button
+                android:id="@+id/btn_decimal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="@string/dots"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_number"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+
+            <Button
+                android:id="@+id/btn_equals"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/equals"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:background="@drawable/button_equals"
+                android:fontFamily="sans-serif-light"
+                tools:ignore="ButtonStyle" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
